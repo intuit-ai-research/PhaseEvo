@@ -25,7 +25,7 @@ jobs:
       - name: No internal identifiers
         run: |
           ! git grep -n -I -i -E 'intuit\.com|artifact\.intuit|easyauth|jira\.|AIRC-[0-9]+|s3://' -- . ':!.github/workflows/ci.yml' 
-      - uses: gitleaks/gitleaks-action@v2
+      - uses: gitleaks/gitleaks-action@v3
         env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
 
   test:
