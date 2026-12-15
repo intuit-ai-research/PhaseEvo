@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use PhaseEvo, please cite the paper below."
+title: "phaseevo"
+type: software
+authors:
+  - name: "Intuit"
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: "SEE: Strategic Exploration and Exploitation for Cohesive In-Context Prompt Optimization"
+  authors:
+    - { family-names: Cui, given-names: Wendi }
+    - { family-names: Li, given-names: Zhuohang }
+    - { family-names: Sun, given-names: Hao }
+    - { family-names: Lopez, given-names: Damien }
+    - { family-names: Das, given-names: Kamalika }
+    - { family-names: Malin, given-names: Bradley }
+    - { family-names: Kumar, given-names: Sricharan }
+    - { family-names: Zhang, given-names: Jiaxin }
+  journal: "arXiv preprint arXiv:2402.11347"
+  year: 2024
+  url: "https://arxiv.org/abs/2402.11347"

@@ -1,0 +1,32 @@
+# Release on merge: when a PR that bumps `version` in pyproject.toml lands on main,
+# tag it, build, publish to PyPI with trusted publishing (no token), and create a release.
+name: Release
+on:
+  push: { branches: [main] }
+permissions: { contents: read }
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: write  # tag and GitHub release
+      id-token: write  # PyPI trusted publishing
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: astral-sh/setup-uv@v6
+      - id: version
+        run: |
+          v=$(uv version --short)
+          echo "tag=v$v" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/v$v" >/dev/null; then echo "exists=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.version.outputs.exists != 'true'
+        run: uv build
+      - if: steps.version.outputs.exists != 'true'
+        uses: pypa/gh-action-pypi-publish@release/v1
+      - if: steps.version.outputs.exists != 'true'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git tag "${{ steps.version.outputs.tag }}" && git push origin "${{ steps.version.outputs.tag }}"
+          gh release create "${{ steps.version.outputs.tag }}" dist/* --generate-notes

@@ -1,0 +1,20 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: repro
+    attributes: { label: Minimal reproduction, description: Code we can run with a fake or public LM. No private data., render: python }
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes: { label: Expected and actual behavior }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: "phaseevo version (python -c 'import phaseevo; print(phaseevo.__version__)')" }
+    validations: { required: true }
+  - type: input
+    id: python
+    attributes: { label: Python version and OS }
+    validations: { required: true }
