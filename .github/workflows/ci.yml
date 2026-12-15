@@ -11,7 +11,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v6
       - run: uv sync --all-extras --group dev
       - run: uv run ruff check
@@ -21,7 +21,7 @@ jobs:
   oss-guard:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: No internal identifiers
         run: |
           ! git grep -n -I -i -E 'intuit\.com|artifact\.intuit|easyauth|jira\.|AIRC-[0-9]+|s3://' -- . ':!.github/workflows/ci.yml' 
@@ -38,7 +38,7 @@ jobs:
         extras: ["--all-extras", ""]  # the core must work without DSPy installed
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v6
         with: { python-version: "${{ matrix.python-version }}" }
       - run: uv sync ${{ matrix.extras }} --group dev
