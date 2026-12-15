@@ -33,7 +33,7 @@ Issues = "https://github.com/intuit-ai-research/phaseevo/issues"
 Changelog = "https://github.com/intuit-ai-research/phaseevo/blob/main/CHANGELOG.md"
 
 [dependency-groups]
-dev = ["ruff==0.17.5", "mypy>=2.4,<3", "pytest>=8", "pytest-cov>=6"]
+dev = ["ruff==0.17.7", "mypy>=2.4,<3", "pytest>=8", "pytest-cov>=6"]
 
 [build-system]
 requires = ["hatchling>=1.27,<2"]
